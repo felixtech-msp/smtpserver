@@ -1,0 +1,24 @@
+services:
+  mailrelay:
+    build: .
+    container_name: mailrelay
+    hostname: mailrelay
+    ports:
+      - 25:25
+      - 465:465
+      - 587:587
+    dns:
+      - 9.9.9.9
+    networks:
+      mynetwork:
+        ipv4_address: 192.168.1.10
+    volumes:
+      - spool:/var/spool/postfix
+      - ./resolv.conf:/var/spool/postfix/etc/resolv.conf:ro
+
+networks:
+  mynetwork:
+    external: true
+
+volumes:
+  spool:
